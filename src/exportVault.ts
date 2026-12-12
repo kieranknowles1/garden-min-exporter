@@ -61,7 +61,7 @@ export async function syncGarden(plugin: MinExportPlugin, files: TFile[]) {
     if (file.extension == "md") {
       const mtime = await getMtime(filesystem, file)
       let data = await vault.read(file)
-      data = data.replace("publish: true", `modified: ${mtime.toISOString()}`)
+      data = data.replace("publish: true", `publish: true\nmodified: ${mtime.toISOString()}`)
       for (const pattern of PRUNE_PATTERNS) {
 		 data = data.replace(pattern, "REMOVED")
       }
