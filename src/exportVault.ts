@@ -3,7 +3,7 @@ import * as fs from "fs/promises"
 import MinExportPlugin from "./main";
 import { TFile } from "obsidian";
 import path from "path";
-import { GARDEN_PATH, TRANSCLUDE_FOLDERS } from "./settings";
+import { GARDEN_PATH, PRUNE_PATTERNS, TRANSCLUDE_FOLDERS } from "./settings";
 import { getFilesystem } from "./util";
 import { getMtime } from "./git";
 
@@ -60,7 +60,11 @@ export async function syncGarden(plugin: MinExportPlugin, files: TFile[]) {
 
     if (file.extension == "md") {
       const mtime = await getMtime(filesystem, file)
-      const data = (await vault.read(file)).replace("publish: true", `modified: ${mtime.toISOString()}`)
+      let data = await vault.read(file)
+      data = data.replace("publish: true", `modified: ${mtime.toISOString()}`)
+      for (const pattern of PRUNE_PATTERNS) {
+		 data = data.replace(pattern, "REMOVED")
+      }
       await fs.writeFile(dst, data)
     } else {
       await fs.copyFile(src, dst)

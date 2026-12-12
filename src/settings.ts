@@ -4,9 +4,14 @@ export const TRANSCLUDE_FOLDERS = [
 	"Categories",
 	"Media",
 	"Templates",
+	"Transcludes",
 ]
 // DANGER: Will be deleted on sync.
 export const GARDEN_PATH = '/home/kieran/Documents/src/garden/content/'
+
+export const PRUNE_PATTERNS = [
+	/https:\/\/claims.beyondskyrim.org\/.+/g
+]
 
 // type Callback = (value: string) => Promise<void>
 // class FolderSuggestModal extends FuzzySuggestModal<string> {
